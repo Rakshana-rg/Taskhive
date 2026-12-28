@@ -1,0 +1,438 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Projects | TaskHive{% endblock %}
+
+{% block content %}
+
+<style>
+    /* ==============================
+       PROJECTS PAGE
+    ============================== */
+
+    .projects-page {
+        max-width: 1320px;
+        margin: 0 auto;
+    }
+
+    .projects-header h2 {
+        color: #1E293B;
+        font-size: 28px;
+        font-weight: 750;
+        letter-spacing: -0.7px;
+        margin-bottom: 7px;
+    }
+
+    .projects-header p {
+        color: #64748B;
+        font-size: 14px;
+    }
+
+    .project-panel {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 13px;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+    }
+
+    .project-section-title {
+        color: #1E293B;
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    /* PROJECT FORM */
+
+    .project-form-panel {
+        max-width: 100%;
+    }
+
+    .projects-page form p {
+        margin-bottom: 17px;
+    }
+
+    .projects-page form p label {
+        display: block;
+        color: #334155;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    .projects-page form input:not([type="hidden"]),
+    .projects-page form textarea,
+    .projects-page form select {
+        display: block;
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #CBD5E1;
+        border-radius: 8px;
+        color: #1E293B;
+        background: #FFFFFF;
+        font-size: 14px;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .projects-page form textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .projects-page form input:focus,
+    .projects-page form textarea:focus,
+    .projects-page form select:focus {
+        outline: none;
+        border-color: #0F766E;
+        box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.10);
+    }
+
+    /* BUTTONS */
+
+    .project-btn-primary {
+        background: #0F766E;
+        color: #FFFFFF;
+        border: 1px solid #0F766E;
+        border-radius: 8px;
+        padding: 9px 17px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: background 0.2s;
+    }
+
+    .project-btn-primary:hover {
+        background: #115E59;
+        border-color: #115E59;
+        color: #FFFFFF;
+    }
+
+    .project-btn-edit {
+        color: #0F766E;
+        border: 1px solid #99C8C3;
+        background: #FFFFFF;
+        border-radius: 7px;
+        font-weight: 600;
+    }
+
+    .project-btn-edit:hover {
+        background: #F0FDFA;
+        border-color: #0F766E;
+        color: #115E59;
+    }
+
+    /* PROJECT CARDS */
+
+    .project-card {
+        height: 100%;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 23px;
+        transition: transform 0.2s ease,
+                    box-shadow 0.2s ease,
+                    border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+        transform: translateY(-3px);
+        border-color: #B8DAD6;
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    }
+
+    .project-card-accent {
+        width: 35px;
+        height: 4px;
+        background: #14B8A6;
+        border-radius: 5px;
+        margin-bottom: 18px;
+    }
+
+    .project-name {
+        color: #1E293B;
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .project-description {
+        color: #64748B;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+        overflow-wrap: anywhere;
+    }
+
+    .project-details {
+        background: #F8FAFC;
+        border: 1px solid #F1F5F9;
+        border-radius: 9px;
+        padding: 13px;
+    }
+
+    .project-detail {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 5px;
+        margin-bottom: 9px;
+        font-size: 12px;
+    }
+
+    .project-detail:last-child {
+        margin-bottom: 0;
+    }
+
+    .project-detail-label {
+        color: #64748B;
+    }
+
+    .project-detail-value {
+        color: #334155;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+        text-align: right;
+    }
+
+    .project-created {
+        color: #94A3B8;
+        font-size: 11px;
+        margin-top: 13px;
+    }
+
+    .project-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 19px;
+        padding-top: 16px;
+        border-top: 1px solid #E2E8F0;
+    }
+
+    .project-actions form {
+        margin: 0;
+    }
+
+    /* EMPTY STATE */
+
+    .projects-empty {
+        padding: 55px 20px;
+        background: #FFFFFF;
+        border: 1px dashed #CBD5E1;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .projects-empty h5 {
+        color: #334155;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .projects-empty p {
+        color: #64748B;
+        font-size: 13px;
+        margin-bottom: 0;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 767px) {
+        .projects-header h2 {
+            font-size: 24px;
+        }
+
+        .project-card {
+            padding: 19px;
+        }
+    }
+
+    @media (max-width: 575px) {
+        .projects-page {
+            padding-left: 5px;
+            padding-right: 5px;
+        }
+
+        .project-actions > a,
+        .project-actions > form {
+            flex: 1;
+        }
+
+        .project-actions .btn {
+            width: 100%;
+        }
+    }
+</style>
+
+
+<div class="container py-4 py-lg-5 projects-page">
+
+    <!-- PAGE HEADER -->
+
+    <div class="projects-header mb-4">
+        <h2>Projects</h2>
+        <p>Manage, organize, and track your team projects.</p>
+    </div>
+
+
+    <!-- CREATE / EDIT PROJECT -->
+
+    {% if role == 'ADMIN' or role == 'MANAGER' %}
+
+    <div class="project-panel project-form-panel p-4 mb-5">
+
+        <h5 class="project-section-title">
+            {% if editing_project %}
+                Edit Project
+            {% else %}
+                Create Project
+            {% endif %}
+        </h5>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if editing_project %}
+                <input type="hidden" name="project_id"
+                       value="{{ editing_project.id }}">
+            {% endif %}
+
+            {{ form.as_p }}
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <button type="submit" class="btn project-btn-primary">
+                    {% if editing_project %}
+                        Save Changes
+                    {% else %}
+                        Create Project
+                    {% endif %}
+                </button>
+
+                {% if editing_project %}
+                    <a href="{% url 'projects' %}"
+                       class="btn btn-outline-secondary">
+                        Cancel
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </form>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- PROJECT LIST -->
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h5 class="project-section-title mb-0">
+            Your Projects
+        </h5>
+
+        <span class="text-muted small">
+            {{ projects|length }} project{{ projects|length|pluralize }}
+        </span>
+
+    </div>
+
+
+    <div class="row g-3">
+
+        {% for project in projects %}
+
+        <div class="col-12 col-md-6 col-xl-4">
+
+            <div class="project-card">
+
+                <div class="project-card-accent"></div>
+
+                <!-- PROJECT INFORMATION -->
+
+                <h5 class="project-name">
+                    {{ project.name }}
+                </h5>
+
+                <p class="project-description">
+                    {{ project.description|default:"No description provided." }}
+                </p>
+
+
+                <!-- PROJECT DETAILS -->
+
+                <div class="project-details">
+
+                    <div class="project-detail">
+                        <span class="project-detail-label">Team</span>
+                        <span class="project-detail-value">
+                            {{ project.team.name }}
+                        </span>
+                    </div>
+
+                    <div class="project-detail">
+                        <span class="project-detail-label">Created By</span>
+                        <span class="project-detail-value">
+                            {{ project.created_by.username }}
+                        </span>
+                    </div>
+
+                </div>
+
+                <p class="project-created mb-0">
+                    Created: {{ project.created_at }}
+                </p>
+
+
+                <!-- PROJECT ACTIONS -->
+
+                {% if role == 'ADMIN' or role == 'MANAGER' %}
+
+                <div class="project-actions">
+
+                    <a href="{% url 'projects' %}?edit={{ project.id }}"
+                       class="btn btn-sm project-btn-edit">
+                        Edit
+                    </a>
+
+                    <form method="POST"
+                          action="{% url 'delete_project' project.id %}"
+                          onsubmit="return confirm('Are you sure you want to delete this project and its tasks?');">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="btn btn-sm btn-outline-danger">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+
+            <div class="projects-empty">
+                <h5>No projects available</h5>
+                <p>There are currently no projects to display.</p>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,268 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Register | TaskHive{% endblock %}
+
+{% block content %}
+
+<style>
+    .register-page {
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 35px 15px;
+        background: #F8FAFC;
+    }
+
+    .register-card {
+        width: 100%;
+        max-width: 460px;
+        padding: 36px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        box-shadow: 0 10px 35px rgba(15, 23, 42, 0.06);
+    }
+
+    .register-heading {
+        color: #1E293B;
+        font-size: 25px;
+        font-weight: 750;
+        letter-spacing: -0.5px;
+    }
+
+    .register-brand {
+        color: #0F766E;
+        font-weight: 750;
+    }
+
+    .register-subtitle {
+        color: #64748B;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .register-card .form-label {
+        color: #334155;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .register-card .form-control {
+        min-height: 45px;
+        padding: 10px 13px;
+        border: 1px solid #CBD5E1;
+        border-radius: 8px;
+        color: #1E293B;
+        font-size: 13px;
+    }
+
+    .register-card .form-control:focus {
+        border-color: #0F766E;
+        box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.10);
+    }
+
+    .register-submit {
+        width: 100%;
+        min-height: 46px;
+        background: #0F766E;
+        color: #FFFFFF;
+        border: 1px solid #0F766E;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 650;
+        transition: background 0.2s ease;
+    }
+
+    .register-submit:hover {
+        background: #115E59;
+        border-color: #115E59;
+        color: #FFFFFF;
+    }
+
+    .register-message {
+        padding: 11px 13px;
+        border-radius: 8px;
+        font-size: 13px;
+        margin-bottom: 17px;
+    }
+
+    .register-error {
+        background: #FEF2F2;
+        border: 1px solid #FECACA;
+        color: #B91C1C;
+    }
+
+    .register-success {
+        background: #CCFBF1;
+        border: 1px solid #99F6E4;
+        color: #0F766E;
+    }
+
+    .register-footer {
+        color: #64748B;
+        font-size: 13px;
+    }
+
+    .register-link {
+        color: #0F766E;
+        font-weight: 650;
+        text-decoration: none;
+    }
+
+    .register-link:hover {
+        color: #115E59;
+        text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+        .register-card {
+            padding: 26px 21px;
+        }
+
+        .register-heading {
+            font-size: 22px;
+        }
+    }
+</style>
+
+
+<div class="register-page">
+
+    <div class="register-card">
+
+        <!-- HEADER -->
+
+        <div class="text-center mb-4">
+
+            <h2 class="register-heading mb-2">
+                Create Your <span class="register-brand">TaskHive.</span>
+            </h2>
+
+            <p class="register-subtitle mb-0">
+                Get started and organize your work in one place.
+            </p>
+
+        </div>
+
+
+        <!-- ERROR MESSAGE -->
+
+        {% if error %}
+            <div class="register-message register-error" role="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+
+
+        <!-- SUCCESS MESSAGE -->
+
+        {% if success %}
+            <div class="register-message register-success" role="alert">
+                {{ success }}
+            </div>
+        {% endif %}
+
+
+        <!-- REGISTRATION FORM -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+
+                <label for="username" class="form-label">
+                    Username
+                </label>
+
+                <input type="text"
+                       name="username"
+                       id="username"
+                       class="form-control"
+                       placeholder="Choose a username"
+                       autocomplete="username"
+                       required>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label for="email" class="form-label">
+                    Email Address
+                </label>
+
+                <input type="email"
+                       name="email"
+                       id="email"
+                       class="form-control"
+                       placeholder="Enter your email"
+                       autocomplete="email"
+                       required>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label for="password" class="form-label">
+                    Password
+                </label>
+
+                <input type="password"
+                       name="password"
+                       id="password"
+                       class="form-control"
+                       placeholder="Create a password"
+                       autocomplete="new-password"
+                       required>
+
+            </div>
+
+
+            <div class="mb-4">
+
+                <label for="confirm_password" class="form-label">
+                    Confirm Password
+                </label>
+
+                <input type="password"
+                       name="confirm_password"
+                       id="confirm_password"
+                       class="form-control"
+                       placeholder="Confirm your password"
+                       autocomplete="new-password"
+                       required>
+
+            </div>
+
+
+            <button type="submit" class="register-submit">
+                Create Account
+            </button>
+
+        </form>
+
+
+        <!-- LOGIN LINK -->
+
+        <div class="text-center mt-4">
+
+            <p class="register-footer mb-0">
+                Already have an account?
+
+                <a href="{% url 'login' %}" class="register-link">
+                    Sign In
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

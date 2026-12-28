@@ -1,0 +1,689 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Tasks | TaskHive{% endblock %}
+
+{% block content %}
+
+<style>
+    .tasks-page {
+        max-width: 1320px;
+        margin: 0 auto;
+    }
+
+    .tasks-header h2 {
+        color: #1E293B;
+        font-size: 28px;
+        font-weight: 750;
+        letter-spacing: -0.7px;
+        margin-bottom: 7px;
+    }
+
+    .tasks-header p {
+        color: #64748B;
+        font-size: 14px;
+    }
+
+    .tasks-panel {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 13px;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+        margin-bottom: 24px;
+    }
+
+    .tasks-panel-body {
+        padding: 24px;
+    }
+
+    .tasks-section-title {
+        color: #1E293B;
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    /* FORM FIELDS */
+
+    .tasks-page .form-label {
+        display: block;
+        color: #334155;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    .tasks-page input:not([type="hidden"]),
+    .tasks-page textarea,
+    .tasks-page select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #CBD5E1;
+        border-radius: 8px;
+        background: #FFFFFF;
+        color: #1E293B;
+        font-size: 13px;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .tasks-page textarea {
+        min-height: 90px;
+        resize: vertical;
+    }
+
+    .tasks-page input:focus,
+    .tasks-page textarea:focus,
+    .tasks-page select:focus {
+        outline: none;
+        border-color: #0F766E;
+        box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.10);
+    }
+
+    /* BUTTONS */
+
+    .btn-task-primary {
+        background: #0F766E;
+        color: #FFFFFF;
+        border: 1px solid #0F766E;
+        border-radius: 8px;
+        padding: 9px 17px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .btn-task-primary:hover {
+        background: #115E59;
+        border-color: #115E59;
+        color: #FFFFFF;
+    }
+
+    .btn-task-outline {
+        background: #FFFFFF;
+        color: #0F766E;
+        border: 1px solid #99C8C3;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    .btn-task-outline:hover {
+        background: #F0FDFA;
+        color: #115E59;
+        border-color: #0F766E;
+    }
+
+    /* TABLE */
+
+    .tasks-table {
+        min-width: 850px;
+        margin-bottom: 0;
+    }
+
+    .tasks-table thead th {
+        background: #F8FAFC;
+        color: #64748B;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 15px 14px;
+        border-bottom: 1px solid #E2E8F0;
+        white-space: nowrap;
+    }
+
+    .tasks-table tbody td {
+        color: #475569;
+        font-size: 13px;
+        padding: 16px 14px;
+        border-color: #F1F5F9;
+        vertical-align: middle;
+    }
+
+    .tasks-table tbody tr:hover {
+        background: #F8FAFC;
+    }
+
+    .task-title {
+        color: #1E293B;
+        font-weight: 650;
+    }
+
+    .task-project {
+        color: #475569;
+        font-weight: 500;
+    }
+
+    /* STATUS BADGES */
+
+    .task-badge {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 650;
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        background: #FEF3C7;
+        color: #92400E;
+    }
+
+    .status-progress {
+        background: #DBEAFE;
+        color: #1D4ED8;
+    }
+
+    .status-completed {
+        background: #CCFBF1;
+        color: #0F766E;
+    }
+
+    .priority-low {
+        background: #F1F5F9;
+        color: #475569;
+    }
+
+    .priority-medium {
+        background: #FEF3C7;
+        color: #92400E;
+    }
+
+    .priority-high {
+        background: #FEE2E2;
+        color: #B91C1C;
+    }
+
+    /* TASK ACTIONS */
+
+    .task-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .task-actions .btn {
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .task-progress-form {
+        min-width: 115px;
+    }
+
+    .task-progress-form select {
+        font-size: 12px !important;
+        padding: 7px 8px !important;
+        margin-bottom: 7px;
+    }
+
+    .task-progress-form button {
+        width: 100%;
+        background: #0F766E;
+        color: #FFFFFF;
+        border: 1px solid #0F766E;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 6px 10px;
+    }
+
+    .task-progress-form button:hover {
+        background: #115E59;
+    }
+
+    /* EMPTY STATE */
+
+    .tasks-empty {
+        text-align: center;
+        padding: 45px 20px;
+        color: #64748B;
+    }
+
+    .tasks-empty h6 {
+        color: #334155;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .tasks-empty p {
+        font-size: 13px;
+        margin-bottom: 0;
+    }
+
+    @media (max-width: 767px) {
+        .tasks-header h2 {
+            font-size: 24px;
+        }
+
+        .tasks-panel-body {
+            padding: 18px;
+        }
+    }
+
+    @media (max-width: 575px) {
+        .tasks-page {
+            padding-left: 5px;
+            padding-right: 5px;
+        }
+
+        .tasks-page .btn-task-primary,
+        .tasks-page .btn-task-outline {
+            width: 100%;
+        }
+    }
+</style>
+
+
+<div class="container py-4 py-lg-5 tasks-page">
+
+    <!-- PAGE HEADER -->
+
+    <div class="tasks-header mb-4">
+        <h2>Tasks</h2>
+        <p>Organize work, monitor progress, and stay on track.</p>
+    </div>
+
+
+    <!-- CREATE TASK -->
+
+    {% if role == 'ADMIN' or role == 'MANAGER' %}
+
+    <div class="tasks-panel">
+
+        <div class="tasks-panel-body">
+
+            <h5 class="tasks-section-title">Create New Task</h5>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Task Title</label>
+                        {{ form.title }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Project</label>
+                        {{ form.project }}
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <label class="form-label">Description</label>
+                        {{ form.description }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Assigned To</label>
+                        {{ form.assigned_to }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Priority</label>
+                        {{ form.priority }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Status</label>
+                        {{ form.status }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Due Date</label>
+                        {{ form.due_date }}
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-task-primary">
+                    Create Task
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- TASK FILTERS -->
+
+    <div class="tasks-panel">
+
+        <div class="tasks-panel-body">
+
+            <h5 class="tasks-section-title">Filter Tasks</h5>
+
+            <form method="GET">
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">Project</label>
+
+                        <select name="project" class="form-select">
+
+                            <option value="">All Projects</option>
+
+                            {% for project in projects %}
+                            <option value="{{ project.id }}"
+                                {% if selected_project == project.id|stringformat:"s" %}selected{% endif %}>
+                                {{ project.name }}
+                            </option>
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">Status</label>
+
+                        <select name="status" class="form-select">
+
+                            <option value="">All Statuses</option>
+
+                            <option value="PENDING"
+                                {% if selected_status == "PENDING" %}selected{% endif %}>
+                                Pending
+                            </option>
+
+                            <option value="IN_PROGRESS"
+                                {% if selected_status == "IN_PROGRESS" %}selected{% endif %}>
+                                In Progress
+                            </option>
+
+                            <option value="COMPLETED"
+                                {% if selected_status == "COMPLETED" %}selected{% endif %}>
+                                Completed
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-4 mb-3">
+
+                        <label class="form-label">Priority</label>
+
+                        <select name="priority" class="form-select">
+
+                            <option value="">All Priorities</option>
+
+                            <option value="LOW"
+                                {% if selected_priority == "LOW" %}selected{% endif %}>
+                                Low
+                            </option>
+
+                            <option value="MEDIUM"
+                                {% if selected_priority == "MEDIUM" %}selected{% endif %}>
+                                Medium
+                            </option>
+
+                            <option value="HIGH"
+                                {% if selected_priority == "HIGH" %}selected{% endif %}>
+                                High
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button type="submit" class="btn btn-task-primary">
+                        Apply Filters
+                    </button>
+
+                    <a href="{% url 'tasks' %}"
+                       class="btn btn-task-outline">
+                        Clear Filters
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- TASK LIST -->
+
+    <div class="tasks-panel">
+
+        <div class="tasks-panel-body">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+
+                <h5 class="tasks-section-title mb-0">
+
+                    {% if role == 'TEAM_MEMBER' %}
+                        My Assigned Tasks
+                    {% else %}
+                        All Managed Tasks
+                    {% endif %}
+
+                </h5>
+
+                <span class="text-muted small">
+                    {{ tasks|length }} task{{ tasks|length|pluralize }}
+                </span>
+
+            </div>
+
+
+            {% if tasks %}
+
+            <div class="table-responsive">
+
+                <table class="table tasks-table align-middle">
+
+                    <thead>
+
+                        <tr>
+                            <th>Task</th>
+                            <th>Project</th>
+
+                            {% if role != 'TEAM_MEMBER' %}
+                                <th>Assigned To</th>
+                            {% endif %}
+
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Due Date</th>
+
+                            {% if role == 'ADMIN' or role == 'MANAGER' %}
+                                <th>Actions</th>
+                            {% else %}
+                                <th>Update Progress</th>
+                            {% endif %}
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for task in tasks %}
+
+                        <tr>
+
+                            <td>
+                                <span class="task-title">
+                                    {{ task.title }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="task-project">
+                                    {{ task.project.name }}
+                                </span>
+                            </td>
+
+                            {% if role != 'TEAM_MEMBER' %}
+                            <td>
+                                {{ task.assigned_to.username }}
+                            </td>
+                            {% endif %}
+
+
+                            <!-- PRIORITY -->
+
+                            <td>
+
+                                {% if task.priority == 'HIGH' %}
+                                    <span class="task-badge priority-high">
+                                        High
+                                    </span>
+
+                                {% elif task.priority == 'MEDIUM' %}
+                                    <span class="task-badge priority-medium">
+                                        Medium
+                                    </span>
+
+                                {% else %}
+                                    <span class="task-badge priority-low">
+                                        Low
+                                    </span>
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                {% if task.status == 'COMPLETED' %}
+                                    <span class="task-badge status-completed">
+                                        Completed
+                                    </span>
+
+                                {% elif task.status == 'IN_PROGRESS' %}
+                                    <span class="task-badge status-progress">
+                                        In Progress
+                                    </span>
+
+                                {% else %}
+                                    <span class="task-badge status-pending">
+                                        Pending
+                                    </span>
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- DUE DATE -->
+
+                            <td>
+                                {{ task.due_date|default:"Not set" }}
+                            </td>
+
+
+                            <!-- ADMIN / MANAGER ACTIONS -->
+
+                            {% if role == 'ADMIN' or role == 'MANAGER' %}
+
+                            <td>
+
+                                <div class="task-actions">
+
+                                    <a href="{% url 'edit_task' task.id %}"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Edit
+                                    </a>
+
+                                    <a href="{% url 'delete_task' task.id %}"
+                                       class="btn btn-sm btn-outline-danger">
+                                        Delete
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- TEAM MEMBER PROGRESS UPDATE -->
+
+                            {% else %}
+
+                            <td>
+
+                                <form method="POST"
+                                      action="{% url 'update_task_progress' task.id %}"
+                                      class="task-progress-form">
+
+                                    {% csrf_token %}
+
+                                    <select name="status" class="form-select form-select-sm">
+
+                                        <option value="PENDING"
+                                            {% if task.status == 'PENDING' %}selected{% endif %}>
+                                            Pending
+                                        </option>
+
+                                        <option value="IN_PROGRESS"
+                                            {% if task.status == 'IN_PROGRESS' %}selected{% endif %}>
+                                            In Progress
+                                        </option>
+
+                                        <option value="COMPLETED"
+                                            {% if task.status == 'COMPLETED' %}selected{% endif %}>
+                                            Completed
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit">
+                                        Update
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                            {% endif %}
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="tasks-empty">
+
+                <h6>No tasks available</h6>
+
+                <p>
+                    No tasks match your current view or filter selection.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

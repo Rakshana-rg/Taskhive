@@ -1,0 +1,577 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Teams | TaskHive{% endblock %}
+
+{% block content %}
+
+<style>
+    .teams-page {
+        max-width: 1320px;
+        margin: 0 auto;
+    }
+
+    .teams-header {
+        margin-bottom: 30px;
+    }
+
+    .teams-header h2 {
+        color: var(--th-text, #1E293B);
+        font-size: 1.8rem;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+    }
+
+    .teams-header p {
+        color: var(--th-muted, #64748B);
+        margin-bottom: 0;
+    }
+
+    .team-panel {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+    }
+
+    .panel-heading {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #1E293B;
+        margin-bottom: 22px;
+    }
+
+    .team-form-panel {
+        position: sticky;
+        top: 100px;
+    }
+
+    .teams-page .form-label {
+        color: #334155;
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    .teams-page input:not([type="hidden"]),
+    .teams-page textarea,
+    .teams-page select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #CBD5E1;
+        border-radius: 8px;
+        background: #FFFFFF;
+        color: #1E293B;
+        font-size: 0.9rem;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .teams-page textarea {
+        min-height: 105px;
+        resize: vertical;
+    }
+
+    .teams-page input:focus,
+    .teams-page textarea:focus,
+    .teams-page select:focus {
+        outline: none;
+        border-color: #0F766E;
+        box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.10);
+    }
+
+    .btn-teal {
+        background: #0F766E;
+        color: #FFFFFF;
+        border: 1px solid #0F766E;
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 9px 16px;
+        transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-teal:hover {
+        background: #115E59;
+        border-color: #115E59;
+        color: #FFFFFF;
+        transform: translateY(-1px);
+    }
+
+    .btn-outline-teal {
+        color: #0F766E;
+        border: 1px solid #99C8C3;
+        background: #FFFFFF;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    .btn-outline-teal:hover {
+        background: #F0FDFA;
+        color: #115E59;
+        border-color: #0F766E;
+    }
+
+    .team-card {
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 18px;
+        background: #FFFFFF;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .team-card:last-child {
+        margin-bottom: 0;
+    }
+
+    .team-card:hover {
+        border-color: #B8DAD6;
+        box-shadow: 0 5px 16px rgba(15, 23, 42, 0.045);
+    }
+
+    .team-name {
+        color: #1E293B;
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .team-description {
+        color: #64748B;
+        font-size: 0.875rem;
+        margin-bottom: 12px;
+        line-height: 1.6;
+    }
+
+    .team-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        color: #64748B;
+        font-size: 0.8rem;
+    }
+
+    .team-meta strong {
+        color: #334155;
+        font-weight: 600;
+    }
+
+    .team-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .team-section {
+        border-top: 1px solid #E2E8F0;
+        margin-top: 20px;
+        padding-top: 18px;
+    }
+
+    .team-section-title {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #334155;
+        margin-bottom: 14px;
+    }
+
+    .member-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 10px;
+    }
+
+    .member-item {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 11px;
+        border: 1px solid #E2E8F0;
+        border-radius: 9px;
+        min-width: 0;
+    }
+
+    .member-avatar {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #CCFBF1;
+        color: #0F766E;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    .member-info {
+        min-width: 0;
+    }
+
+    .member-name {
+        color: #1E293B;
+        font-size: 0.85rem;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .member-email {
+        color: #64748B;
+        font-size: 0.75rem;
+        overflow-wrap: anywhere;
+    }
+
+    .management-section {
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
+        padding: 17px;
+        margin-top: 16px;
+    }
+
+    .management-section .form-control {
+        border-radius: 8px;
+    }
+
+    .empty-teams {
+        padding: 45px 20px;
+        text-align: center;
+        color: #64748B;
+        border: 1px dashed #CBD5E1;
+        border-radius: 10px;
+        background: #F8FAFC;
+    }
+
+    .empty-teams h6 {
+        color: #334155;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    @media (max-width: 991px) {
+        .team-form-panel {
+            position: static;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .teams-page {
+            padding-left: 4px;
+            padding-right: 4px;
+        }
+
+        .teams-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .team-card {
+            padding: 16px;
+        }
+
+        .team-actions {
+            width: 100%;
+        }
+
+        .team-actions > * {
+            flex: 1;
+        }
+
+        .team-actions .btn {
+            width: 100%;
+        }
+
+        .management-section {
+            padding: 13px;
+        }
+    }
+</style>
+
+<div class="container py-4 py-lg-5 teams-page">
+
+    <!-- PAGE HEADER -->
+    <div class="teams-header">
+        <h2>Teams</h2>
+        <p>Create, organize, and manage your teams in TaskHive.</p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- CREATE / EDIT TEAM -->
+        {% if role == 'ADMIN' or role == 'MANAGER' %}
+        <div class="col-lg-4">
+
+            <div class="team-panel team-form-panel">
+                <div class="p-4">
+
+                    <h5 class="panel-heading">
+                        {% if editing_team %}
+                            Edit Team
+                        {% else %}
+                            Create a Team
+                        {% endif %}
+                    </h5>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        {% if editing_team %}
+                            <input type="hidden" name="action" value="edit">
+                            <input type="hidden" name="team_id" value="{{ editing_team.id }}">
+                        {% else %}
+                            <input type="hidden" name="action" value="create">
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label class="form-label">Team Name</label>
+                            {{ form.name }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            {{ form.description }}
+                        </div>
+
+                        <button type="submit" class="btn btn-teal w-100">
+                            {% if editing_team %}
+                                Update Team
+                            {% else %}
+                                Create Team
+                            {% endif %}
+                        </button>
+
+                        {% if editing_team %}
+                            <a href="{% url 'teams' %}"
+                               class="btn btn-outline-secondary w-100 mt-2">
+                                Cancel
+                            </a>
+                        {% endif %}
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+        {% endif %}
+
+        <!-- TEAM LIST -->
+        <div class="{% if role == 'ADMIN' or role == 'MANAGER' %}col-lg-8{% else %}col-lg-12{% endif %}">
+
+            <div class="team-panel">
+                <div class="p-4">
+
+                    <h5 class="panel-heading">Your Teams</h5>
+
+                    {% for team in teams %}
+
+                    <div class="team-card">
+
+                        <!-- TEAM DETAILS -->
+                        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+
+                            <div class="flex-grow-1">
+
+                                <h6 class="team-name">{{ team.name }}</h6>
+
+                                <p class="team-description">
+                                    {{ team.description|default:"No description provided." }}
+                                </p>
+
+                                <div class="team-meta">
+                                    <span>
+                                        Manager:
+                                        <strong>{{ team.manager.username|default:"Not assigned" }}</strong>
+                                    </span>
+
+                                    <span>
+                                        <strong>
+                                            {{ team.members.count }}
+                                        </strong>
+                                        member{{ team.members.count|pluralize }}
+                                    </span>
+                                </div>
+
+                            </div>
+
+                            <!-- TEAM ACTIONS -->
+                            {% if role == 'ADMIN' or role == 'MANAGER' %}
+                            <div class="team-actions">
+
+                                <a href="{% url 'teams' %}?edit={{ team.id }}"
+                                   class="btn btn-sm btn-outline-teal">
+                                    Edit
+                                </a>
+
+                                {% if role == 'ADMIN' %}
+                                <form method="POST">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="delete">
+                                    <input type="hidden" name="team_id" value="{{ team.id }}">
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('Delete this team?')">
+                                        Delete
+                                    </button>
+                                </form>
+                                {% endif %}
+
+                            </div>
+                            {% endif %}
+
+                        </div>
+
+                        <!-- TEAM MEMBERS -->
+                        <div class="team-section">
+
+                            <h6 class="team-section-title">Team Members</h6>
+
+                            {% for member in team.members.all %}
+
+                                {% if forloop.first %}
+                                <div class="member-list">
+                                {% endif %}
+
+                                <div class="member-item">
+
+                                    <div class="member-avatar">
+                                        {{ member.username|first|upper }}
+                                    </div>
+
+                                    <div class="member-info">
+                                        <div class="member-name">
+                                            {{ member.username }}
+                                        </div>
+
+                                        <div class="member-email">
+                                            {{ member.email }}
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                {% if forloop.last %}
+                                </div>
+                                {% endif %}
+
+                            {% empty %}
+                                <p class="text-muted small mb-0">
+                                    No members added yet.
+                                </p>
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- MEMBER MANAGEMENT -->
+                        {% if role == 'ADMIN' or role == 'MANAGER' %}
+
+                        <div class="team-section">
+
+                            <!-- ADD EXISTING MEMBER -->
+                            <div class="management-section">
+
+                                <h6 class="team-section-title">
+                                    Add Existing Member
+                                </h6>
+
+                                <form method="POST">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="add_existing">
+                                    <input type="hidden" name="team_id" value="{{ team.id }}">
+
+                                    <div class="mb-2">
+                                        {{ add_existing_form.username }}
+
+                                        {% for error in add_existing_form.username.errors %}
+                                            <small class="text-danger d-block">
+                                                {{ error }}
+                                            </small>
+                                        {% endfor %}
+                                    </div>
+
+                                    <button type="submit"
+                                            class="btn btn-outline-teal btn-sm w-100">
+                                        Add Existing User
+                                    </button>
+                                </form>
+
+                            </div>
+
+                            <!-- CREATE NEW MEMBER -->
+                            <div class="management-section">
+
+                                <h6 class="team-section-title">
+                                    Create New Team Member
+                                </h6>
+
+                                <form method="POST">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="create_member">
+                                    <input type="hidden" name="team_id" value="{{ team.id }}">
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Username</label>
+                                        {{ create_member_form.username }}
+
+                                        {% for error in create_member_form.username.errors %}
+                                            <small class="text-danger d-block">
+                                                {{ error }}
+                                            </small>
+                                        {% endfor %}
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        {{ create_member_form.email }}
+
+                                        {% for error in create_member_form.email.errors %}
+                                            <small class="text-danger d-block">
+                                                {{ error }}
+                                            </small>
+                                        {% endfor %}
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Password</label>
+                                        {{ create_member_form.password }}
+
+                                        {% for error in create_member_form.password.errors %}
+                                            <small class="text-danger d-block">
+                                                {{ error }}
+                                            </small>
+                                        {% endfor %}
+                                    </div>
+
+                                    <button type="submit" class="btn btn-teal btn-sm w-100">
+                                        Create Account & Add to Team
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    {% empty %}
+
+                    <div class="empty-teams">
+                        <h6>No teams available</h6>
+                        <p class="small mb-0">
+                            There are currently no teams to display.
+                        </p>
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

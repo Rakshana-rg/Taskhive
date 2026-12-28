@@ -1,0 +1,266 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Edit Task | TaskHive{% endblock %}
+
+{% block content %}
+
+<style>
+    .edit-task-page {
+        max-width: 850px;
+        margin: 0 auto;
+    }
+
+    .edit-task-heading h2 {
+        color: #1E293B;
+        font-size: 27px;
+        font-weight: 750;
+        letter-spacing: -0.6px;
+    }
+
+    .edit-task-heading p {
+        color: #64748B;
+        font-size: 14px;
+    }
+
+    .edit-task-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 13px;
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    }
+
+    .edit-task-card .card-header {
+        background: #FFFFFF;
+        padding: 20px 25px;
+        border-bottom: 1px solid #E2E8F0;
+        border-radius: 13px 13px 0 0;
+    }
+
+    .edit-task-card .card-header h5 {
+        color: #1E293B;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .edit-task-card .card-body {
+        padding: 26px;
+    }
+
+    .edit-task-card .form-label {
+        color: #334155;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .edit-task-card input:not([type="hidden"]),
+    .edit-task-card textarea,
+    .edit-task-card select {
+        width: 100%;
+        min-height: 43px;
+        padding: 10px 12px;
+        border: 1px solid #CBD5E1;
+        border-radius: 8px;
+        background: #FFFFFF;
+        color: #1E293B;
+        font-size: 13px;
+    }
+
+    .edit-task-card textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .edit-task-card input:focus,
+    .edit-task-card textarea:focus,
+    .edit-task-card select:focus {
+        outline: none;
+        border-color: #0F766E;
+        box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.10);
+    }
+
+    .edit-save-btn {
+        background: #0F766E;
+        color: #FFFFFF;
+        border: 1px solid #0F766E;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+    .edit-save-btn:hover {
+        background: #115E59;
+        border-color: #115E59;
+        color: #FFFFFF;
+    }
+
+    .edit-cancel-btn {
+        background: #FFFFFF;
+        color: #475569;
+        border: 1px solid #CBD5E1;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .edit-cancel-btn:hover {
+        background: #F1F5F9;
+        color: #1E293B;
+    }
+
+    @media (max-width: 575px) {
+        .edit-task-card .card-body {
+            padding: 19px;
+        }
+
+        .edit-task-heading h2 {
+            font-size: 23px;
+        }
+
+        .edit-task-actions {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .edit-task-actions .btn,
+        .edit-task-actions a {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+
+<div class="container py-4 py-lg-5">
+
+    <div class="edit-task-page">
+
+        <!-- PAGE HEADER -->
+
+        <div class="edit-task-heading mb-4">
+
+            <h2>Edit Task</h2>
+
+            <p class="mb-0">
+                Update task details and manage its progress.
+            </p>
+
+        </div>
+
+
+        <!-- EDIT FORM -->
+
+        <div class="edit-task-card">
+
+            <div class="card-header">
+
+                <h5>Task Information</h5>
+
+            </div>
+
+
+            <div class="card-body">
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Task Title</label>
+
+                        {{ form.title }}
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Description</label>
+
+                        {{ form.description }}
+
+                    </div>
+
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">Project</label>
+
+                            {{ form.project }}
+
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">Assigned To</label>
+
+                            {{ form.assigned_to }}
+
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">Priority</label>
+
+                            {{ form.priority }}
+
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">Status</label>
+
+                            {{ form.status }}
+
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">Due Date</label>
+
+                            {{ form.due_date }}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="edit-task-actions d-flex flex-wrap gap-2 mt-3">
+
+                        <button type="submit"
+                                class="btn edit-save-btn">
+                            Save Changes
+                        </button>
+
+                        <a href="{% url 'tasks' %}"
+                           class="edit-cancel-btn">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,153 @@
+
+<nav class="navbar navbar-expand-lg taskhive-navbar">
+    <div class="container">
+
+        <!-- Branding -->
+        <a class="navbar-brand taskhive-brand" href="{% url 'dashboard' %}">
+            TaskHive<span class="brand-dot">.</span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarContent"
+                aria-controls="navbarContent"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+
+            <!-- Main Navigation -->
+            <ul class="navbar-nav me-auto ms-lg-4">
+
+                {% if user.is_authenticated %}
+
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+                           href="{% url 'dashboard' %}">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    {% if user.userprofile.role == 'ADMIN' %}
+
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'teams' %}active{% endif %}"
+                               href="{% url 'teams' %}">
+                                Teams
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'projects' %}active{% endif %}"
+                               href="{% url 'projects' %}">
+                                Projects
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'tasks' %}active{% endif %}"
+                               href="{% url 'tasks' %}">
+                                Tasks
+                            </a>
+                        </li>
+
+                    {% elif user.userprofile.role == 'MANAGER' %}
+
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'teams' %}active{% endif %}"
+                               href="{% url 'teams' %}">
+                                My Team
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'projects' %}active{% endif %}"
+                               href="{% url 'projects' %}">
+                                Projects
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'tasks' %}active{% endif %}"
+                               href="{% url 'tasks' %}">
+                                Tasks
+                            </a>
+                        </li>
+
+                    {% elif user.userprofile.role == 'TEAM_MEMBER' %}
+
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'projects' %}active{% endif %}"
+                               href="{% url 'projects' %}">
+                                My Projects
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'tasks' %}active{% endif %}"
+                               href="{% url 'tasks' %}">
+                                My Tasks
+                            </a>
+                        </li>
+
+                    {% endif %}
+
+                {% endif %}
+
+            </ul>
+
+            <!-- User Actions -->
+            <ul class="navbar-nav align-items-lg-center taskhive-user-nav">
+
+                {% if user.is_authenticated %}
+
+                    <li class="nav-item">
+                        <div class="taskhive-user-info">
+                            <span class="user-avatar">
+                                {{ user.username|first|upper }}
+                            </span>
+
+                            <span class="user-details">
+                                <span class="user-name">
+                                    {{ user.username }}
+                                </span>
+                                <span class="user-role">
+                                    {{ user.userprofile.get_role_display }}
+                                </span>
+                            </span>
+                        </div>
+                    </li>
+
+                    <li class="nav-item ms-lg-3">
+                        <form method="POST" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="logout-btn">
+                                Logout
+                            </button>
+                        </form>
+                    </li>
+
+                {% else %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}">
+                            Login
+                        </a>
+                    </li>
+
+                    <li class="nav-item ms-lg-2">
+                        <a class="register-btn" href="{% url 'register' %}">
+                            Get Started
+                        </a>
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+    </div>
+</nav>

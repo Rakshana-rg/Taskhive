@@ -1,0 +1,699 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | TaskHive{% endblock %}
+
+{% block content %}
+
+<style>
+    /* ==============================
+       DASHBOARD DESIGN
+    ============================== */
+
+    .dashboard-wrapper {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding-top: 42px;
+        padding-bottom: 55px;
+    }
+
+    .dashboard-heading {
+        color: #1E293B;
+        font-size: 27px;
+        font-weight: 750;
+        letter-spacing: -0.8px;
+    }
+
+    .dashboard-subtitle {
+        color: #64748B;
+        font-size: 14px;
+    }
+
+    .role-badge {
+        background: #CCFBF1;
+        color: #0F766E;
+        border: 1px solid #99F6E4;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+    }
+
+    .section-heading {
+        color: #1E293B;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: -0.2px;
+        margin-bottom: 17px;
+    }
+
+    /* ==============================
+       SUMMARY CARDS
+    ============================== */
+
+    .dashboard-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 11px;
+        height: 100%;
+        transition: transform 0.2s ease,
+                    box-shadow 0.2s ease;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    }
+
+    .dashboard-card .card-body {
+        padding: 23px;
+    }
+
+    .stat-label {
+        color: #64748B;
+        font-size: 13px;
+        font-weight: 550;
+        margin-bottom: 12px;
+    }
+
+    .stat-value {
+        color: #1E293B;
+        font-size: 29px;
+        font-weight: 750;
+        letter-spacing: -1px;
+        line-height: 1.2;
+        margin-bottom: 7px;
+    }
+
+    .stat-description {
+        color: #94A3B8;
+        font-size: 12px;
+    }
+
+    .stat-accent {
+        width: 34px;
+        height: 4px;
+        background: #14B8A6;
+        border-radius: 5px;
+        margin-bottom: 17px;
+    }
+
+    /* ==============================
+       TASK STATUS CARDS
+    ============================== */
+
+    .status-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 11px;
+        padding: 22px;
+        height: 100%;
+    }
+
+    .status-indicator {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 7px;
+    }
+
+    .pending-indicator {
+        background: #F59E0B;
+    }
+
+    .progress-indicator {
+        background: #0D9488;
+    }
+
+    .completed-indicator {
+        background: #16A34A;
+    }
+
+    .status-value {
+        color: #1E293B;
+        font-size: 26px;
+        font-weight: 750;
+        margin: 12px 0 5px;
+    }
+
+    /* ==============================
+       GENERAL PANELS
+    ============================== */
+
+    .dashboard-panel {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 11px;
+        overflow: hidden;
+    }
+
+    .panel-body {
+        padding: 25px;
+    }
+
+    .panel-heading {
+        color: #1E293B;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .panel-description {
+        color: #94A3B8;
+        font-size: 12px;
+    }
+
+    /* ==============================
+       COMPLETION PROGRESS
+    ============================== */
+
+    .completion-percentage {
+        color: #0F766E;
+        font-size: 25px;
+        font-weight: 750;
+        letter-spacing: -0.7px;
+    }
+
+    .task-progress {
+        height: 9px;
+        background: #E2E8F0;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .task-progress .progress-bar {
+        background: #0F766E;
+        border-radius: 20px;
+        transition: width 0.4s ease;
+    }
+
+    /* ==============================
+       RECENT TASKS TABLE
+    ============================== */
+
+    .dashboard-table {
+        margin-bottom: 0;
+        white-space: nowrap;
+    }
+
+    .dashboard-table thead th {
+        background: #F8FAFC;
+        color: #64748B;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 15px 17px;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .dashboard-table tbody td {
+        color: #475569;
+        font-size: 13px;
+        padding: 17px;
+        border-bottom: 1px solid #F1F5F9;
+    }
+
+    .dashboard-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .dashboard-table tbody tr:hover {
+        background: #F8FAFC;
+    }
+
+    .task-title {
+        color: #1E293B !important;
+        font-weight: 650;
+    }
+
+    .task-badge {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 650;
+    }
+
+    /* ==============================
+       RESPONSIVE DESIGN
+    ============================== */
+
+    @media (max-width: 767px) {
+
+        .dashboard-wrapper {
+            padding-top: 27px;
+            padding-bottom: 35px;
+        }
+
+        .dashboard-heading {
+            font-size: 23px;
+        }
+
+        .dashboard-card .card-body {
+            padding: 19px;
+        }
+
+        .stat-value {
+            font-size: 26px;
+        }
+
+        .panel-body {
+            padding: 19px;
+        }
+
+    }
+
+    @media (max-width: 575px) {
+
+        .dashboard-heading {
+            font-size: 21px;
+        }
+
+        .role-badge {
+            padding: 7px 10px;
+            font-size: 10px;
+        }
+
+        .dashboard-table thead th,
+        .dashboard-table tbody td {
+            padding: 13px;
+        }
+
+    }
+
+</style>
+
+
+<div class="container dashboard-wrapper">
+
+    <!-- ==============================
+         WELCOME SECTION
+    ============================== -->
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-5">
+
+        <div>
+            <h2 class="dashboard-heading mb-2">
+                Welcome back, {{ request.user.username }}!
+            </h2>
+
+            {% if role == 'ADMIN' %}
+                <p class="dashboard-subtitle mb-0">
+                    Here's an overview of your entire workspace.
+                </p>
+
+            {% elif role == 'MANAGER' %}
+                <p class="dashboard-subtitle mb-0">
+                    Monitor your team's projects and tasks.
+                </p>
+
+            {% else %}
+                <p class="dashboard-subtitle mb-0">
+                    Here's your personal task overview.
+                </p>
+            {% endif %}
+        </div>
+
+        <span class="role-badge">
+            {{ role }}
+        </span>
+
+    </div>
+
+
+    <!-- ==============================
+         ADMIN DASHBOARD
+    ============================== -->
+
+    {% if role == 'ADMIN' %}
+
+        <h5 class="section-heading">Workspace Overview</h5>
+
+        <div class="row g-3 mb-5">
+
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="dashboard-card">
+                    <div class="card-body">
+                        <div class="stat-accent"></div>
+                        <p class="stat-label">Total Projects</p>
+                        <h2 class="stat-value">{{ total_projects }}</h2>
+                        <small class="stat-description">Across all teams</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="dashboard-card">
+                    <div class="card-body">
+                        <div class="stat-accent"></div>
+                        <p class="stat-label">Total Teams</p>
+                        <h2 class="stat-value">{{ total_teams }}</h2>
+                        <small class="stat-description">Workspace teams</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="dashboard-card">
+                    <div class="card-body">
+                        <div class="stat-accent"></div>
+                        <p class="stat-label">Total Tasks</p>
+                        <h2 class="stat-value">{{ total_tasks }}</h2>
+                        <small class="stat-description">Across all projects</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="dashboard-card">
+                    <div class="card-body">
+                        <div class="stat-accent"></div>
+                        <p class="stat-label">Completed Tasks</p>
+                        <h2 class="stat-value">{{ completed_tasks }}</h2>
+                        <small class="stat-description">Successfully finished</small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+    <!-- ==============================
+         MANAGER DASHBOARD
+    ============================== -->
+
+    {% elif role == 'MANAGER' %}
+
+        <h5 class="section-heading">Team Overview</h5>
+
+        <div class="row g-3 mb-5">
+
+            <div class="col-12 col-md-4">
+                <div class="dashboard-card">
+                    <div class="card-body">
+                        <div class="stat-accent"></div>
+                        <p class="stat-label">My Projects</p>
+                        <h2 class="stat-value">{{ total_projects }}</h2>
+                        <small class="stat-description">Projects I manage</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="dashboard-card">
+                    <div class="card-body">
+                        <div class="stat-accent"></div>
+                        <p class="stat-label">Team Tasks</p>
+                        <h2 class="stat-value">{{ total_tasks }}</h2>
+                        <small class="stat-description">Tasks in my projects</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="dashboard-card">
+                    <div class="card-body">
+                        <div class="stat-accent"></div>
+                        <p class="stat-label">Completed Tasks</p>
+                        <h2 class="stat-value">{{ completed_tasks }}</h2>
+                        <small class="stat-description">Team task progress</small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+    <!-- ==============================
+         TEAM MEMBER DASHBOARD
+    ============================== -->
+
+    {% else %}
+
+        <h5 class="section-heading">My Workspace</h5>
+
+        <div class="row g-3 mb-5">
+
+            <div class="col-12 col-md-4">
+                <div class="dashboard-card">
+                    <div class="card-body">
+                        <div class="stat-accent"></div>
+                        <p class="stat-label">My Projects</p>
+                        <h2 class="stat-value">{{ total_projects }}</h2>
+                        <small class="stat-description">Projects with assigned tasks</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="dashboard-card">
+                    <div class="card-body">
+                        <div class="stat-accent"></div>
+                        <p class="stat-label">My Tasks</p>
+                        <h2 class="stat-value">{{ total_tasks }}</h2>
+                        <small class="stat-description">Tasks assigned to me</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="dashboard-card">
+                    <div class="card-body">
+                        <div class="stat-accent"></div>
+                        <p class="stat-label">Completed Tasks</p>
+                        <h2 class="stat-value">{{ completed_tasks }}</h2>
+                        <small class="stat-description">My completed work</small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- ==============================
+         TASK STATUS
+    ============================== -->
+
+    <h5 class="section-heading">Task Status</h5>
+
+    <div class="row g-3 mb-5">
+
+        <div class="col-12 col-md-4">
+            <div class="status-card">
+                <p class="stat-label mb-0">
+                    <span class="status-indicator pending-indicator"></span>
+                    Pending
+                </p>
+                <h3 class="status-value">{{ pending_tasks }}</h3>
+                <small class="stat-description">Awaiting work</small>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="status-card">
+                <p class="stat-label mb-0">
+                    <span class="status-indicator progress-indicator"></span>
+                    In Progress
+                </p>
+                <h3 class="status-value">{{ in_progress_tasks }}</h3>
+                <small class="stat-description">Currently active</small>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="status-card">
+                <p class="stat-label mb-0">
+                    <span class="status-indicator completed-indicator"></span>
+                    Completed
+                </p>
+                <h3 class="status-value">{{ completed_tasks }}</h3>
+                <small class="stat-description">Successfully finished</small>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ==============================
+         TASK COMPLETION
+    ============================== -->
+
+    <div class="dashboard-panel mb-5">
+        <div class="panel-body">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+                <div>
+                    <h5 class="panel-heading">Task Completion</h5>
+
+                    {% if role == 'ADMIN' %}
+                        <p class="panel-description mb-0">
+                            Overall workspace completion
+                        </p>
+                    {% elif role == 'MANAGER' %}
+                        <p class="panel-description mb-0">
+                            Your team's task completion
+                        </p>
+                    {% else %}
+                        <p class="panel-description mb-0">
+                            Your personal task completion
+                        </p>
+                    {% endif %}
+                </div>
+
+                <h4 class="completion-percentage mb-0">
+                    {{ completion_percentage }}%
+                </h4>
+
+            </div>
+
+            <div class="progress task-progress">
+                <div
+                    class="progress-bar"
+                    role="progressbar"
+                    style="width: {{ completion_percentage }}%;"
+                    aria-valuenow="{{ completion_percentage }}"
+                    aria-valuemin="0"
+                    aria-valuemax="100">
+                </div>
+            </div>
+
+            <small class="stat-description mt-3 d-block">
+                {{ completed_tasks }} out of {{ total_tasks }} tasks completed
+            </small>
+
+        </div>
+    </div>
+
+
+    <!-- ==============================
+         RECENT TASKS
+    ============================== -->
+
+    <div class="dashboard-panel">
+
+        <div class="panel-body">
+
+            <div class="mb-4">
+                <h5 class="panel-heading">
+
+                    {% if role == 'ADMIN' %}
+                        Recent Workspace Tasks
+                    {% elif role == 'MANAGER' %}
+                        Recent Team Tasks
+                    {% else %}
+                        My Recent Tasks
+                    {% endif %}
+
+                </h5>
+
+                <p class="panel-description mb-0">
+                    Latest tasks based on your role
+                </p>
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table dashboard-table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Task</th>
+                        <th>Project</th>
+
+                        {% if role != 'TEAM_MEMBER' %}
+                            <th>Assigned To</th>
+                        {% endif %}
+
+                        <th>Priority</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for task in recent_tasks %}
+
+                        <tr>
+
+                            <td class="task-title">
+                                {{ task.title }}
+                            </td>
+
+                            <td>
+                                {{ task.project.name }}
+                            </td>
+
+                            {% if role != 'TEAM_MEMBER' %}
+                                <td>
+                                    {{ task.assigned_to.username }}
+                                </td>
+                            {% endif %}
+
+                            <td>
+                                {% if task.priority == 'HIGH' %}
+                                    <span class="task-badge bg-danger-subtle text-danger">
+                                        High
+                                    </span>
+
+                                {% elif task.priority == 'MEDIUM' %}
+                                    <span class="task-badge bg-warning-subtle text-warning">
+                                        Medium
+                                    </span>
+
+                                {% else %}
+                                    <span class="task-badge bg-success-subtle text-success">
+                                        Low
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if task.status == 'COMPLETED' %}
+                                    <span class="task-badge bg-success-subtle text-success">
+                                        Completed
+                                    </span>
+
+                                {% elif task.status == 'IN_PROGRESS' %}
+                                    <span class="task-badge bg-info-subtle text-info-emphasis">
+                                        In Progress
+                                    </span>
+
+                                {% else %}
+                                    <span class="task-badge bg-warning-subtle text-warning">
+                                        Pending
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="{% if role == 'TEAM_MEMBER' %}4{% else %}5{% endif %}"
+                                class="text-center text-muted py-5">
+                                No tasks available yet.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
