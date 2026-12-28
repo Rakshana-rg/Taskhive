@@ -39,7 +39,7 @@ All role-based permissions are enforced on the Django backend.
 | Frontend | HTML5, CSS3, Bootstrap 5 |
 | Client-side Logic | JavaScript, Fetch API |
 | Database | MySQL |
-| Authentication | Django Authentication, Session Authentication, JWT |
+| Authentication | Django Authentication, Session Authentication, simple JWT |
 | Version Control | Git and GitHub |
 
 ## Application Architecture
