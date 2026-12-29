@@ -14,17 +14,9 @@ class Team(models.Model):
     name = models.CharField(max_length=50)
     description = models.TextField(blank=True)
 
-    manager = models.ForeignKey(
-        User,
-        on_delete=models.PROTECT,
-        related_name="managed_teams"
-    )
+    manager = models.ForeignKey(User,on_delete=models.PROTECT,related_name="managed_teams")
 
-    members = models.ManyToManyField(
-        User,
-        related_name="teams",
-        blank=True
-    )
+    members = models.ManyToManyField(User,related_name="teams",blank=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -40,7 +32,6 @@ class Project(models.Model):
     
     def __str__(self):
         return self.name
-
 
 class Task(models.Model):
     STATUS_CHOICES = [('PENDING', 'Pending'),('IN_PROGRESS', 'In Progress'),('COMPLETED', 'Completed'),]
