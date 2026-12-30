@@ -13,10 +13,6 @@
           rel="stylesheet">
 
     <style>
-        /* ==============================
-           TASKHIVE DESIGN SYSTEM
-        ============================== */
-
         :root {
             --th-primary: #0F766E;
             --th-primary-hover: #115E59;
@@ -33,11 +29,6 @@
 
             --th-radius: 10px;
         }
-
-        /* ==============================
-           GLOBAL STYLES
-        ============================== */
-
         * {
             box-sizing: border-box;
         }
@@ -55,29 +46,21 @@
         a {
             text-decoration: none;
         }
-
-        /* ==============================
-           NAVBAR
-        ============================== */
-
         .taskhive-navbar {
             background: var(--th-surface);
             padding: 12px 0;
             border-bottom: 1px solid var(--th-border);
             box-shadow: var(--th-shadow);
         }
-
         .taskhive-brand {
             color: var(--th-text) !important;
             font-size: 23px;
             font-weight: 750;
             letter-spacing: -0.8px;
         }
-
         .brand-dot {
             color: var(--th-accent);
         }
-
         .taskhive-navbar .nav-link {
             position: relative;
             color: var(--th-muted);
@@ -86,41 +69,30 @@
             padding: 9px 14px;
             transition: color 0.2s ease;
         }
-
         .taskhive-navbar .nav-link:hover,
         .taskhive-navbar .nav-link.active {
             color: var(--th-primary);
         }
-
         .taskhive-navbar .nav-link.active {
             font-weight: 650;
         }
-
         .taskhive-navbar .navbar-toggler {
             border: 1px solid var(--th-border);
             padding: 6px 9px;
         }
-
         .taskhive-navbar .navbar-toggler:focus {
             box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
         }
-
         .taskhive-navbar .navbar-toggler-icon {
             width: 21px;
             height: 21px;
         }
-
-        /* ==============================
-           USER INFORMATION
-        ============================== */
-
         .taskhive-user-info {
             display: flex;
             align-items: center;
             gap: 10px;
             padding: 4px 8px;
         }
-
         .user-avatar {
             display: flex;
             align-items: center;
@@ -133,28 +105,20 @@
             font-size: 14px;
             font-weight: 700;
         }
-
         .user-details {
             display: flex;
             flex-direction: column;
             line-height: 1.3;
         }
-
         .user-name {
             color: var(--th-text);
             font-size: 13px;
             font-weight: 650;
         }
-
         .user-role {
             color: var(--th-muted);
             font-size: 11px;
         }
-
-        /* ==============================
-           BUTTONS
-        ============================== */
-
         .logout-btn,
         .register-btn {
             display: inline-flex;
@@ -171,87 +135,59 @@
             transition: background 0.2s ease,
                         border-color 0.2s ease;
         }
-
         .logout-btn:hover,
         .register-btn:hover {
             background: var(--th-primary-hover);
             border-color: var(--th-primary-hover);
             color: #FFFFFF;
         }
-
-        /* ==============================
-           MAIN CONTENT
-        ============================== */
-
         main {
             min-height: calc(100vh - 65px);
         }
-
-        /* ==============================
-           RESPONSIVE NAVBAR
-        ============================== */
-
         @media (max-width: 991.98px) {
-
             .taskhive-navbar {
                 padding: 10px 0;
             }
-
             .taskhive-navbar .navbar-collapse {
                 padding-top: 14px;
             }
-
             .taskhive-navbar .navbar-nav {
                 padding-top: 5px;
             }
-
             .taskhive-navbar .nav-item {
                 margin-bottom: 5px;
             }
-
             .taskhive-user-nav {
                 align-items: flex-start !important;
                 border-top: 1px solid var(--th-border);
                 margin-top: 12px;
                 padding-top: 14px;
             }
-
             .taskhive-user-info {
                 padding-left: 0;
             }
-
             .taskhive-user-nav .logout-btn,
             .taskhive-user-nav .register-btn {
                 margin-top: 5px;
             }
         }
-
         @media (max-width: 575.98px) {
 
             .taskhive-brand {
                 font-size: 21px;
             }
         }
-
     </style>
 </head>
-
 <body>
-
-    <!-- Shared Navigation -->
     {% include 'navbar.html' %}
-
-    <!-- Main Content -->
     <main>
         {% block content %}
         {% endblock %}
     </main>
-
     <!-- Bootstrap 5 JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
     {% block scripts %}
     {% endblock %}
-
 </body>
 </html>
